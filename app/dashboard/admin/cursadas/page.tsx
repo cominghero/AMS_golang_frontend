@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cursadaAPI, comisionAPI } from "@/lib/api"
-import { FileText, Search, Plus, Trash2 } from "lucide-react"
+import { FileText, Search, Plus, Trash2, UserPlus } from "lucide-react"
 import Link from "next/link"
 
 type Alumno = {
@@ -135,10 +135,10 @@ function CursadasContent() {
             </h1>
             <p className="text-muted-foreground">Administra las inscripciones de estudiantes</p>
           </div>
-          <Link href="/dashboard/admin/cursadas/crear">
+          <Link href={selectedComision ? `/dashboard/admin/cursadas/crear?comision=${selectedComision}` : "/dashboard/admin/cursadas/crear"}>
             <Button>
               <Plus className="h-4 w-4 mr-2" />
-              Nueva Cursada
+              Inscribir Estudiante
             </Button>
           </Link>
         </div>
@@ -229,6 +229,11 @@ function CursadasContent() {
                           <p className="text-lg font-bold">{cursada.nota_final}</p>
                         </div>
                       )}
+                      <Link href={`/dashboard/admin/cursadas/crear?comision=${cursada.comision_id}`}>
+                        <Button variant="outline" size="sm" title="Inscribir otro estudiante">
+                          <UserPlus className="h-4 w-4" />
+                        </Button>
+                      </Link>
                       <Button
                         variant="destructive"
                         size="sm"

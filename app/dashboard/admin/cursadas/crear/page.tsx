@@ -2,8 +2,8 @@
 
 import type React from "react"
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { Suspense, useEffect, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
 import { DashboardLayout } from "@/components/dashboard-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -32,12 +32,14 @@ type Comision = {
   materia?: Materia
 }
 
-export default function CrearCursadaPage() {
+function CrearCursadaContent() {
   const { user, isLoading } = useAuth()
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const comisionParam = searchParams.get("comision")
 
   const [alumnoId, setAlumnoId] = useState("")
-  const [comisionId, setComisionId] = useState("")
+  const [comisionId, setComisionId] = useState(comisionParam || "")
   const [anoLectivo, setAnoLectivo] = useState(new Date().getFullYear().toString())
 
   const [alumnos, setAlumnos] = useState<Alumno[]>([])
@@ -111,8 +113,8 @@ export default function CrearCursadaPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Crear Cursada</h1>
-            <p className="text-muted-foreground">Inscribe un estudiante en una comision</p>
+            <h1 className="text-3xl font-bold tracking-tight">Inscribir Estudiante</h1>
+            <p className="text-muted-foreground">Inscribe un estudiante en una comisión</p>
           </div>
         </div>
 
@@ -190,7 +192,7 @@ export default function CrearCursadaPage() {
                 <div className="flex gap-3">
                   <Button type="submit" className="flex-1" disabled={submitting}>
                     <Plus className="h-4 w-4 mr-2" />
-                    {submitting ? "Creando..." : "Crear Cursada"}
+                    {submitting ? "Inscribiendo..." : "Inscribir Estudiante"}
                   </Button>
                   <Link href="/dashboard/admin/cursadas" className="flex-1">
                     <Button type="button" variant="outline" className="w-full bg-transparent">
@@ -204,5 +206,17 @@ export default function CrearCursadaPage() {
         </Card>
       </div>
     </DashboardLayout>
+  )
+}
+
+export default function CrearCursadaPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    }>
+      <CrearCursadaContent />
+    </Suspense>
   )
 }

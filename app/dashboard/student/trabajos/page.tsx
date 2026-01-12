@@ -84,9 +84,9 @@ export default function TrabajosPage() {
     )
   }
 
-  // Match TPs with student's cursadas
-  const studentCursadaIds = cursadas.map(c => c.id)
-  const availableTPs = tps.filter(tp => studentCursadaIds.includes(tp.comision_id))
+  // Match TPs with student's cursadas (both TP and Cursada have comision_id referencing the same Comision)
+  const studentComisionIds = cursadas.map(c => c.comision_id)
+  const availableTPs = tps.filter(tp => studentComisionIds.includes(tp.comision_id))
 
   // Check which TPs have submissions
   const pendingTPs = availableTPs.filter(tp => !entregas.some(e => e.tp_id === tp.id))
