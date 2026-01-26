@@ -22,6 +22,7 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}) {
 // TPs (Trabajos Prácticos)
 export const tpAPI = {
   getAll: () => fetchAPI('/tps/'),
+  getMine: () => fetchAPI('/profesor/tps'),
   getById: (id: string) => fetchAPI(`/tps/${id}`),
   create: (data: { consigna: string; comision_id: number; fecha_entrega: string }) =>
     fetchAPI('/tps/', {
@@ -39,6 +40,7 @@ export const tpAPI = {
 // Evaluaciones
 export const evaluacionAPI = {
   getAll: () => fetchAPI('/evaluaciones/'),
+  getMine: () => fetchAPI('/profesor/evaluaciones'),
   getById: (id: string) => fetchAPI(`/evaluaciones/${id}`),
   getByComision: (comisionId: string) => fetchAPI(`/evaluaciones/comision/${comisionId}`),
   create: (data: { fecha_evaluacion: string; comision_id: number; temas: string }) =>

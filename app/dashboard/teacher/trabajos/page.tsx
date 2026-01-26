@@ -28,7 +28,7 @@ export default function TeacherTrabajosPage() {
   useEffect(() => {
     if (user) {
       setLoading(true)
-      tpAPI.getAll()
+      tpAPI.getMine()
         .then(response => {
           console.log('TPs response:', response)
           const tpsList = response.data || response.tps || response || []

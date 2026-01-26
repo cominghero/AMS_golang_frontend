@@ -28,7 +28,7 @@ export default function TeacherEvaluacionesPage() {
   useEffect(() => {
     if (user) {
       setLoading(true)
-      evaluacionAPI.getAll()
+      evaluacionAPI.getMine()
         .then(response => {
           console.log('Evaluaciones response:', response)
           const evaluacionesList = response.data || response.evaluaciones || response || []

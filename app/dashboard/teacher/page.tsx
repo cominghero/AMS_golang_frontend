@@ -31,8 +31,8 @@ export default function TeacherDashboardPage() {
     if (user) {
       setLoading(true)
       Promise.all([
-        tpAPI.getAll(),
-        evaluacionAPI.getAll(),
+        tpAPI.getMine(),
+        evaluacionAPI.getMine(),
         comisionAPI.getByProfesor(),
       ])
         .then(([tpsResponse, evaluacionesResponse, comisionesResponse]) => {
